@@ -1,0 +1,18 @@
+#!/bin/bash
+
+# Get the current path or argument passed
+TARGET="${1:-.}" 
+
+
+if [ -d "$TARGET" ]; then
+    echo "Directory size of '$TARGET':"
+    du -sh "$TARGET"
+
+
+elif [ -f "$TARGET" ]; then
+    echo "File size of '$TARGET':"
+    du -sh "$TARGET"
+
+else
+    echo "Error: '$TARGET' is not a valid file or directory."
+fi
